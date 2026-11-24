@@ -1,22 +1,7 @@
 
 #include "Engine.h"
 #include "Core/File.h"
-#include "Math/Transform.h"
-#include "Renderer/Shader.h"
-#include "Renderer/VertexBuffer.h"
-#include "Renderer/IndexBuffer.h"
-#include "Renderer/Pipeline.h"
 #include "Framework/Scene.h"
-
-#include "Resources/ResourceManager.h"
-
-#include "Components/CameraComponent.h"
-
-#define GLM_ENABLE_EXPERIMENTAL
-#include <glm/glm.hpp>
-#include <glm/gtc/matrix_transform.hpp>
-#include <glm/gtx/euler_angles.hpp>
-#include <glm/gtx/transform.hpp>
 
 
 using namespace nu;
@@ -32,7 +17,7 @@ int main()
     Engine::Get().Initialize();
 
     Scene scene;
-    scene.Load("scenes/scene.json");
+    scene.Load("scenes/scene-helmet.json");
 
     auto& renderer = Engine::Get().GetRenderer();
 
