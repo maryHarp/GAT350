@@ -95,8 +95,10 @@ namespace nu {
 	void Scene::Draw(const Renderer& renderer) {
 		FrameUniform frameUniform{};
 
-		auto camera = GetActorByName("Camera");
-		if (camera) {
+		auto cameras = GetActorByTag("Camera");
+		for (auto camera : cameras) {
+			if (!camera->IsActive()) continue;
+
 			auto cameraComponent = camera->GetComponent<CameraComponent>();
 			if (cameraComponent) {
 				frameUniform.cameraPosition = camera->GetTransform().position;
@@ -106,6 +108,8 @@ namespace nu {
 
 				renderer.setVertexUniform(UniformSlot::Frame, &frameUniform, sizeof(frameUniform));
 				renderer.setFragmentUniform(UniformSlot::Frame, &frameUniform, sizeof(frameUniform));
+			
+				break;
 			}
 		}
 
