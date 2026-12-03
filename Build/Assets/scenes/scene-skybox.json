@@ -40,7 +40,7 @@
           "fov": 30,
           "near_plane": 0.001,
           "far_plane": 5000,
-          "aspect_ratio":  1
+          "aspect_ratio": 1
         }
       ]
     },
@@ -137,7 +137,7 @@
     {
       "name": "Cube",
       "type": "Actor",
-      "active": true,
+      "active": false,
       "transform": {
         "position": [ 0, 5, 0 ]
       },
@@ -146,6 +146,18 @@
           "type": "ModelComponent",
           "model": "models/cube.obj",
           "materials": [ "materials/rtt.instance.json" ]
+        }
+      ]
+    },
+    {
+      "name": "PostProcess",
+      "type": "Actor",
+      "active": false,
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/quad.obj",
+          "materials": [ "materials/postprocess.instance.json" ]
         }
       ]
     }
