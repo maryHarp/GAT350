@@ -6,6 +6,16 @@
 
 static const uint MAX_LIGHTS = 8;
 
+// one bit per effect (material.iparams[0] holds the flags)
+static const uint GRAYSCALE     = 1, 
+                  INVERT        = 2, 
+                  TINT          = 4,
+                  GRAIN         = 8, 
+                  SCANLINE      = 16, 
+                  VIGNETTE      = 32,
+                  POSTERIZE     = 64, 
+                  PIXELATE      = 128, 
+                  WAVE          = 256;
 
 struct Material
 {
@@ -13,10 +23,11 @@ struct Material
     float3 specularColor;
     float shininess;
     float3 emissiveColor;
-    float padding;
+    float normalStrength;
     float2 tiling;
     float2 offset;
-    
+    float4 params;
+    uint4 iparams;
 };
 
 struct Light

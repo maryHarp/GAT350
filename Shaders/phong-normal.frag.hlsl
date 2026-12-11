@@ -56,11 +56,14 @@ Output main(Input input)
     float3 specular = 0;
     
     float3 normal = normal_texture.Sample(normal_sampler, input.texcoord).rgb * 2.0 - 1.0;
+    normal.xy *= material.normalStrength;
+    
     float3 nNormal = normalize(input.normal);
-    float3 T = normalize(input.tangent - nNormal * dot(input.tangent, nNormal));
+    
+    
+    float3 T = normalize(input.tangent);//-nNormal * dot(input.tangent, nNormal));
     float3 B = cross(nNormal, T);
     float3x3 TBN = float3x3(T, B, nNormal);
-
     float3 N = normalize(mul(normal, TBN)); // tangent -> world
     
     float3 V = normalize(frame.cameraPosition - input.worldPosition);

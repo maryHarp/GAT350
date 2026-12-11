@@ -67,7 +67,8 @@
       "components": [
         {
           "type": "ModelComponent",
-          "model": "models/flight-helmet/flighthelmet.gltf"
+          "model": "models/ogre.obj",
+          "materials":  [ "materials/ogre.instance.json"]
         }
       ]
     },
@@ -83,7 +84,7 @@
         {
           "type": "ModelComponent",
           "model": "models/plane.obj",
-          "materials": [ "materials/ground.instance.json" ]
+          "materials": [ "materials/lava.instance.json" ]
         }
       ]
     },

@@ -6,6 +6,13 @@ namespace nu
 	class CameraComponent : public RendererComponent
 	{
 	public:
+		enum class ProjectionType
+		{
+			Perseptive,
+			Orthographic
+		};
+
+	public:
 		CLASS_PROTOTYPE(CameraComponent)
 
 		
@@ -31,6 +38,10 @@ namespace nu
 		float m_fov{ 70.0f };
 		float m_nearPlane{ 0.001f };
 		float m_farPlane{ 300.0f };
-		float m_aspectRatio{ 16.0f / 9.0f };
+		float m_aspectRatio{ 0 };
+
+		float m_size{ 5.0f };
+
+		ProjectionType m_projectionType = ProjectionType::Perseptive;
 	};
 }

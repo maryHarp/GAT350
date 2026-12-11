@@ -27,6 +27,11 @@ namespace nu
 			return false;
 		}
 
+		std::string material_type;
+		JSON_READ(document, material_type);
+		//if (material_type == "postprocess") m_materialType
+//
+
 		JSON_READ_NAME(document, "base_color", m_defaults.baseColor);
 		JSON_READ_NAME(document, "specular_color", m_defaults.specularColor);
 		JSON_READ_NAME(document, "shininess", m_defaults.shininess);
@@ -37,12 +42,20 @@ namespace nu
 		// texture slots in sampler order, slot 0 = register(t0, space2)
 		JSON_READ_NAME(document, "textures", m_textureSlots);
 
-		m_defaultTexture = Resources().Get<Texture>("textures/default.png", renderer);
-		if (!m_defaultTexture)
-		{
-			std::cerr << "Could not load default texture for Material: " << filename << std::endl;
-			return false;
+		for (const auto& textureSlot : m_textureSlots) {
+			auto texture = (textureSlot == "normal_map") ?
+				Resources().Get<Texture>("textures/default_normal.png", renderer) :
+				Resources().Get<Texture>("textures/default.png", renderer);
+
+			if (!texture)
+			{
+				std::cerr << "Could not load default texture for Material: " << filename << std::endl;
+				return false;
+			}
+
+			m_defaultTextures.push_back(texture);
 		}
+
 
 		// shaders
 		std::string vertexShaderName;
@@ -66,6 +79,10 @@ namespace nu
 		m_pipeline.AddVertexAttribute(1, SDL_GPU_VERTEXELEMENTFORMAT_FLOAT2, offsetof(Model::Vertex, texcoord));
 		m_pipeline.AddVertexAttribute(2, SDL_GPU_VERTEXELEMENTFORMAT_FLOAT3, offsetof(Model::Vertex, normal));
 		m_pipeline.AddVertexAttribute(3, SDL_GPU_VERTEXELEMENTFORMAT_FLOAT3, offsetof(Model::Vertex, tangent));
+
+		if (JSON_HAS_NAME(document, "pipeline")) {
+			m_pipeline.Read(JSON_GET_NAME(document, "pipeline"));
+		}
 
 		if (!m_pipeline.Create(*m_vertexShader, *m_fragmentShader, renderer.GetGPUDevice(), renderer.GetWindow()))
 		{
