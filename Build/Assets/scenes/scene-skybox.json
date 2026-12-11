@@ -6,21 +6,21 @@
       "tag": "Camera",
       "active": true,
       "transform": {
-        "position": [ 0, 0, 5 ],
-        "rotation": [ 0, 0, 0 ],
+        "position": [ 0, 4.2, 11 ],
+        "rotation": [ -10, 0, 0 ],
         "scale": [ 1, 1, 1 ]
       },
       "components": [
         {
           "type": "CameraComponent",
-          "fov": 30,
-          "near_plane": 0.001,
+          "fov": 45,
+          "near_plane": 0.1,
           "far_plane": 5000
         },
         {
           "type": "CameraControllerComponent",
-          "speed": 3,
-          "sensitivity": 0.4
+          "speed": 5,
+          "sensitivity": 0.35
         }
       ]
     },
@@ -28,17 +28,17 @@
       "name": "CameraB",
       "type": "Actor",
       "tag": "Camera",
-      "active": false,
+      "active": true,
       "transform": {
-        "position": [ 0, 3, 5 ],
-        "rotation": [ -35, 0, 0 ],
+        "position": [ 0, 10, 8 ],
+        "rotation": [ -45, 0, 0 ],
         "scale": [ 1, 1, 1 ]
       },
       "components": [
         {
           "type": "CameraComponent",
-          "fov": 30,
-          "near_plane": 0.001,
+          "fov": 45,
+          "near_plane": 0.1,
           "far_plane": 5000,
           "aspect_ratio": 1
         }
@@ -49,14 +49,14 @@
       "type": "Actor",
       "tag": "Light",
       "transform": {
-        "rotation": [ -60, 30, 0 ]
+        "rotation": [ -45, 35, 0 ]
       },
       "components": [
         {
           "type": "LightComponent",
           "light_type": "directional",
-          "color": [ 1, 1, 1 ],
-          "intensity": 1.0
+          "color": [ 0.78, 0.86, 1.0 ],
+          "intensity": 1.35
         }
       ]
     },
@@ -65,15 +65,15 @@
       "type": "Actor",
       "tag": "Light",
       "transform": {
-        "position": [ 5, 5, 0 ]
+        "position": [ 4.5, 4.5, 3.5 ]
       },
       "components": [
         {
           "type": "LightComponent",
           "light_type": "point",
-          "color": [ 1, 1, 1 ],
-          "intensity": 1.0,
-          "range": 40.0
+          "color": [ 1.0, 0.68, 0.35 ],
+          "intensity": 3.0,
+          "range": 25.0
         }
       ]
     },
@@ -89,27 +89,81 @@
       ]
     },
     {
-      "name": "Reflection",
+      "name": "SanctuaryFloor",
       "type": "Actor",
       "active": true,
       "transform": {
-        "position": [ -2, 3, 0 ]
+        "position": [ 0, 0, 0 ],
+        "rotation": [ 0, 0, 0 ],
+        "scale": [ 12, 1, 12 ]
       },
       "components": [
         {
           "type": "ModelComponent",
-          "model": "models/ogre.obj",
+          "model": "models/cube.obj",
+          "materials": [ "materials/ground.instance.json" ]
+        }
+      ]
+    },
+    {
+      "name": "Reflection1",
+      "type": "Actor",
+      "active": true,
+      "transform": {
+        "position": [ -3.5, 0.5, 2.5 ],
+        "rotation": [ -180, -28, -180 ],
+        "scale": [ 0.15, 0.15, 0.15 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/dragon.obj",
           "materials": [ "materials/reflection.instance.json" ]
         }
       ]
     },
-
+    {
+      "name": "Reflection2",
+      "type": "Actor",
+      "active": true,
+      "transform": {
+        "position": [ 1.5, 0.5, 4 ],
+        "rotation": [ 0, -80, 0 ],
+        "scale": [ 0.15, 0.15, 0.15 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/dragon.obj",
+          "materials": [ "materials/reflection.instance.json" ]
+        }
+      ]
+    },
+    {
+      "name": "Reflection3",
+      "type": "Actor",
+      "active": true,
+      "transform": {
+        "position": [ 3.5, 0.5, 4.5 ],
+        "rotation": [ 0, -65, 0 ],
+        "scale": [ 0.15, 0.15, 0.15 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/dragon.obj",
+          "materials": [ "materials/reflection.instance.json" ]
+        }
+      ]
+    },
     {
       "name": "Ogre",
       "type": "Actor",
       "active": true,
       "transform": {
-        "position": [ 0, 3, 0 ]
+        "position": [ 0, 4.7, -4.6 ],
+        "rotation": [ 0, 0, 0 ],
+        "scale": [ 3, 3, 3 ]
       },
       "components": [
         {
@@ -120,31 +174,69 @@
       ]
     },
     {
-      "name": "Refraction",
+      "name": "Refraction1",
       "type": "Actor",
       "active": true,
       "transform": {
-        "position": [ 2, 3, 0 ]
+        "position": [ 3.5, 0.5, 2.2 ],
+        "rotation": [ 0, -45, 0 ],
+        "scale": [ 0.15, 0.15, 0.15 ]
       },
       "components": [
         {
           "type": "ModelComponent",
-          "model": "models/ogre.obj",
+          "model": "models/dragon.obj",
           "materials": [ "materials/refraction.instance.json" ]
         }
       ]
     },
     {
-      "name": "Cube",
+      "name": "Refraction2",
       "type": "Actor",
-      "active": false,
+      "active": true,
       "transform": {
-        "position": [ 0, 5, 0 ]
+        "position": [ -1.5, 0.5, 4 ],
+        "rotation": [ 0, -60, 0 ],
+        "scale": [ 0.15, 0.15, 0.15 ]
       },
       "components": [
         {
           "type": "ModelComponent",
-          "model": "models/cube.obj",
+          "model": "models/dragon.obj",
+          "materials": [ "materials/refraction.instance.json" ]
+        }
+      ]
+    },
+    {
+      "name": "Refraction3",
+      "type": "Actor",
+      "active": true,
+      "transform": {
+        "position": [ -3.5, 0.5, 4.5 ],
+        "rotation": [ 0, -65, 0 ],
+        "scale": [ 0.15, 0.15, 0.15 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/dragon.obj",
+          "materials": [ "materials/refraction.instance.json" ]
+        }
+      ]
+    },
+    {
+      "name": "ScryingSphere",
+      "type": "Actor",
+      "active": true,
+      "transform": {
+        "position": [ 0, 3.1, 0 ],
+        "rotation": [ 0, 30, 0 ],
+        "scale": [ 1.5, 1.5, 1.5 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/sphere.obj",
           "materials": [ "materials/rtt.instance.json" ]
         }
       ]
@@ -152,7 +244,7 @@
     {
       "name": "PostProcess",
       "type": "Actor",
-      "active": false,
+      "active": true,
       "components": [
         {
           "type": "ModelComponent",

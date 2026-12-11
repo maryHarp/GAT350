@@ -125,6 +125,23 @@ namespace nu
 	}
 	void MaterialInstance::UpdateGui()
 	{
+		if (m_material->GetMaterialType() == MaterialType::Lit) {
+
+		}
+		else if (m_material->GetMaterialType() == MaterialType::PostProcess) {
+
+			ImGui::DragFloat("Param 1", &m_data.params[1], 0.1f);
+
+			ImGui::CheckboxFlags("Grayscale", &m_data.iparams[0], (uint32_t)PostProcess::GRAYSCALE);
+			ImGui::CheckboxFlags("Invert", &m_data.iparams[0], (uint32_t)PostProcess::INVERT);
+			ImGui::CheckboxFlags("Pixelate", &m_data.iparams[0], (uint32_t)PostProcess::PIXELATE);
+			ImGui::CheckboxFlags("Posterization", &m_data.iparams[0], (uint32_t)PostProcess::POSTERIZE);
+			ImGui::CheckboxFlags("Tint", &m_data.iparams[0], (uint32_t)PostProcess::TINT);
+			ImGui::CheckboxFlags("Scanline", &m_data.iparams[0], (uint32_t)PostProcess::SCANLINE);
+			ImGui::CheckboxFlags("Vignette", &m_data.iparams[0], (uint32_t)PostProcess::VIGNETTE);
+			ImGui::CheckboxFlags("Grain", &m_data.iparams[0], (uint32_t)PostProcess::GRAIN);
+		}
+
 		ImGui::ColorEdit4("Base Color", glm::value_ptr(m_data.baseColor));
 		ImGui::ColorEdit3("Specular Color", glm::value_ptr(m_data.specularColor));
 		ImGui::SliderFloat("Shininess", &m_data.shininess, 2, 256);
@@ -135,6 +152,16 @@ namespace nu
 		ImGui::SliderFloat("IOR", &m_data.params[0], 1, 3);
 
 		ImGui::DragFloat("Param 1", &m_data.params[1], 0.1f);
+
+		ImGui::CheckboxFlags("Grayscale", &m_data.iparams[0], (uint32_t)PostProcess::GRAYSCALE);
+		ImGui::CheckboxFlags("Invert", &m_data.iparams[0], (uint32_t)PostProcess::INVERT);
+		ImGui::CheckboxFlags("Pixelate", &m_data.iparams[0], (uint32_t)PostProcess::PIXELATE);
+		ImGui::CheckboxFlags("Posterize", &m_data.iparams[0], (uint32_t)PostProcess::POSTERIZE);
+		ImGui::CheckboxFlags("Tint", &m_data.iparams[0], (uint32_t)PostProcess::TINT);
+		ImGui::CheckboxFlags("Scanline", &m_data.iparams[0], (uint32_t)PostProcess::SCANLINE);
+		ImGui::CheckboxFlags("Vignette", &m_data.iparams[0], (uint32_t)PostProcess::VIGNETTE);
+		ImGui::CheckboxFlags("Grain", &m_data.iparams[0], (uint32_t)PostProcess::GRAIN);
+
 
 		ImGui::TextColored({ 0, 1, 0 ,1 }, "Textures");
 		ImGui::Separator();

@@ -84,7 +84,7 @@
         {
           "type": "ModelComponent",
           "model": "models/plane.obj",
-          "materials": [ "materials/ground.instance.json" ]
+          "materials": [ "materials/lava.instance.json" ]
         }
       ]
     },

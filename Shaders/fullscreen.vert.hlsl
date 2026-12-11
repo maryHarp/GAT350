@@ -20,7 +20,7 @@ Output main(Input input)
     Output output;
     
     output.Texcoord = input.Texcoord;
-    input.Position = float4(input.Position.xy, 0, 1);
+    output.Position = float4(input.Position.xy, 0, 1);
     
     return output;
 }

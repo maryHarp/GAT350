@@ -95,6 +95,8 @@ namespace nu {
 	void Scene::Draw(const Renderer& renderer) {
 		FrameUniform frameUniform{};
 
+		frameUniform.time = Engine::Get().GetTime().GetTime();
+
 		auto cameras = GetActorByTag("Camera");
 		for (auto camera : cameras) {
 			if (!camera->IsActive()) continue;

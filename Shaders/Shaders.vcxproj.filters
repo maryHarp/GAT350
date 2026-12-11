@@ -13,6 +13,7 @@
     <None Include="uniforms.hlsli">
       <Filter>Shaders</Filter>
     </None>
+    <None Include="utils.hlsli" />
   </ItemGroup>
   <ItemGroup>
     <CustomBuild Include="color.frag.hlsl">
